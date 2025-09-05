@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warehouse Repair App v5</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d6efd">
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background:#f9fafb; }
+header { background:#0d6efd; color:white; padding:12px; text-align:center; font-weight:bold; }
+.container { padding:16px; max-width:980px; margin:auto; }
+.card { background:white; padding:16px; margin-bottom:16px; border-radius:10px; box-shadow:0 1px 2px rgba(0,0,0,0.1); }
+label { display:block; margin-top:8px; font-size:14px; }
+input, select { width:100%; padding:10px; margin-top:4px; border:1px solid #d1d5db; border-radius:8px; }
+button { margin-top:12px; padding:10px 14px; border:none; border-radius:8px; cursor:pointer; font-weight:600; }
+button.primary { background:#0d6efd; color:white; }
+button.secondary { background:#e5e7eb; }
+.hidden { display:none; }
+.row { display:flex; gap:12px; flex-wrap:wrap; }
+.col { flex:1 1 220px; }
+.tab { display:inline-block; margin:4px 8px 8px 0; padding:6px 10px; background:#e5e7eb; border-radius:16px; cursor:pointer; font-size:13px; }
+.tab.active { background:#0d6efd; color:white; }
+#progress { margin:0 0 12px 0; font-weight:bold; }
+.table { width:100%; border-collapse: collapse; }
+.table th, .table td { border:1px solid #e5e7eb; padding:8px; font-size:14px; text-align:left; }
+.section-title { font-weight:700; margin-top:8px; }
+hr { border:none; border-top:1px solid #e5e7eb; margin:12px 0; }
+.helper { color:#6b7280; font-size:12px; }
+.actions { display:flex; gap:8px; flex-wrap:wrap; }
+.badge { font-size:12px; padding:4px 8px; border-radius:999px; background:#eef2ff; }
+</style>
+</head>
+<body>
+<header>Warehouse Repair App v5</header>
+<div class="container">
+
+<!-- Login Page -->
+<div id="loginPage" class="card">
+  <h2>Login / Signup</h2>
+  <div id="signupFields" class="hidden">
+    <div class="row">
+      <label class="col">First Name <input id="firstName"></label>
+      <label class="col">Last Name <input id="lastName"></label>
+      <label class="col">Phone <input id="phone"></label>
+    </div>
+  </div>
+  <div class="row">
+    <label class="col">Email <input id="email"></label>
+    <label class="col">Password <input id="password" type="password"></label>
+  </div>
+  <div class="actions">
+    <button id="toggleSignup" class="secondary">Create Account</button>
+    <button id="loginBtn" class="primary">Login</button>
+  </div>
+  <div class="helper">Tip: Create an account once. After that, log in with email + password.</div>
+</div>
+
+<!-- Frame Dimensions Page -->
+<div id="framePage" class="card hidden">
+  <h2 id="frameTitle">Frame 1</h2>
+  <div class="row">
+    <label class="col">Depth <input id="depth"></label>
+    <label class="col">Width <input id="width"></label>
+  </div>
+  <div class="row">
+    <label class="col">Horizontal Strut Dimensions (L • W • H) <input id="hStrutDims"></label>
+    <label class="col">Diagonal Strut Dimensions (L • W • H) <input id="dStrutDims"></label>
+  </div>
+  <div class="row">
+    <label class="col">Strut Heights <input id="strutHeights"></label>
+    <label class="col">Hole Punch Style <input id="holePunch"></label>
+    <label class="col">Color <input id="color"></label>
+  </div>
+  <div class="row">
+    <label class="col">Rack Manufacturer
+      <select id="manufacturer">
+        <option>Interlake</option><option>Unarco</option><option>Mecalux</option><option>Ridg-U-Rak</option>
+        <option>Advanced</option><option>Frazier</option><option>Konstant</option><option>Sturdi-Bilt</option><option>Penco</option>
+      </select>
+    </label>
+  </div>
+  <div class="actions">
+    <button id="toDamagePage" class="primary">Next: Damage Location</button>
+  </div>
+</div>
+
+<!-- Damage Location Page -->
+<div id="damagePage" class="card hidden">
+  <div id="progress">Frame 1 → Damage 1</div>
+  <div id="damageTabs"></div>
+  <hr />
+  <div class="row">
+    <label class="col">Frame Type
+      <select id="frameSelect"></select>
+    </label>
+    <label class="col">Location of Damage <input id="damageLocation" placeholder="e.g. 28-411-01"></label>
+  </div>
+  <div class="row">
+    <label class="col">Type of Repair Needed
+      <select id="repairType">
+        <option>EVL-S</option><option>EVL-D</option><option>BAD</option><option>BFL</option>
+      </select>
+    </label>
+    <label class="col">Height of Repair Needed
+      <select id="repairHeight"></select>
+    </label>
+  </div>
+  <div class="row">
+    <label class="col">Beam Level Height 1 <input id="beamHeight1" placeholder='e.g. 48"'></label>
+    <label class="col">Beam Level Height 2 <input id="beamHeight2" placeholder='e.g. 54"'></label>
+    <label class="col">Beam Level Height 3 <input id="beamHeight3" placeholder='optional'></label>
+    <label class="col">Beam Level Height 4 <input id="beamHeight4" placeholder='optional'></label>
+  </div>
+  <div class="row">
+    <label class="col">Struts Needed?
+      <select id="strutsNeeded">
+        <option>No</option><option>Yes</option>
+      </select>
+    </label>
+    <label class="col">Diagonal Struts <input type="number" id="diagStruts" min="0" value="0"></label>
+    <label class="col">Horizontal Struts <input type="number" id="horizStruts" min="0" value="0"></label>
+  </div>
+  <div class="actions">
+    <button id="nextDamage" class="primary">Next Damage</button>
+    <button id="saveEdit" class="primary hidden">Save Changes</button>
+    <button id="cancelEdit" class="secondary hidden">Cancel Edit</button>
+    <button id="editFrame" class="secondary">Edit Frame</button>
+    <button id="toOverview" class="secondary">Overview</button>
+    <button id="exportCSV" class="secondary">Export CSV</button>
+    <button id="exportXLSX" class="secondary">Export XLSX</button>
+  </div>
+  <div class="helper">Beam Level Heights persist for the next damage entry.</div>
+</div>
+
+<!-- Overview Page -->
+<div id="overviewPage" class="card hidden">
+  <h2>Overview of Notated Locations</h2>
+  <div id="overviewContent"></div>
+  <div class="actions">
+    <button id="overviewBack" class="secondary">Back to Damage Page</button>
+    <button id="overviewExportCSV" class="secondary">Export CSV</button>
+    <button id="overviewExportXLSX" class="secondary">Export XLSX</button>
+  </div>
+</div>
+
+<script src="app_v5.js"></script>
+<!-- SheetJS for real XLSX export (cached by service worker for offline use) -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.19.3/dist/xlsx.full.min.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+</script>
+</div>
+</body>
+</html>
